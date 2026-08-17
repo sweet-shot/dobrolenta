@@ -540,8 +540,13 @@ app.get('/api/stats', (req, res) => {
   });
 });
 
-// Start server
-app.listen(PORT, () => {
-  console.log(`\n🌟 ДоброЛента сервер запущен!`);
-  console.log(`🌐 Адрес приложения: http://localhost:${PORT}\n`);
-});
+// Start server if run directly
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`\n🌟 ДоброЛента сервер запущен!`);
+    console.log(`🌐 Адрес приложения: http://localhost:${PORT}\n`);
+  });
+}
+
+export default app;
+
