@@ -58,6 +58,19 @@ export const api = {
     }
   },
 
+  // Translate text to Russian
+  async translateText(text) {
+    if (!text) return '';
+    try {
+      const res = await fetch(`/api/translate?text=${encodeURIComponent(text)}`);
+      if (res.ok) {
+        const json = await res.json();
+        return json.translated || text;
+      }
+    } catch (e) {}
+    return text;
+  },
+
   // Get statistics
   async getStats() {
     try {
@@ -69,3 +82,4 @@ export const api = {
     }
   }
 };
+

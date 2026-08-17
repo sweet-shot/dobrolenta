@@ -208,6 +208,27 @@ export class FeedManager {
       if (shareBtn) {
         shareBtn.addEventListener('click', () => this.shareStory(item));
       }
+
+      // Automatic on-the-fly translation check for any leftover English text
+      const hasEnglish = (item.title && (item.title.match(/[a-zA-Z]/g) || []).length > item.title.length * 0.35);
+      if (hasEnglish) {
+        api.translateText(item.title).then(translated => {
+          if (translated && translated !== item.title) {
+            item.title = translated;
+            const titleEl = card.querySelector('.card-title');
+            if (titleEl) titleEl.textContent = translated;
+          }
+        });
+        if (item.summary) {
+          api.translateText(item.summary).then(translated => {
+            if (translated && translated !== item.summary) {
+              item.summary = translated;
+              const summaryEl = card.querySelector('.card-summary');
+              if (summaryEl) summaryEl.textContent = translated;
+            }
+          });
+        }
+      }
     });
   }
 

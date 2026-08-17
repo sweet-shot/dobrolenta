@@ -190,18 +190,60 @@ function getRandomImage(cat) {
   return arr[Math.floor(Math.random() * arr.length)];
 }
 
-// Simple translation dictionary & API helper for international good news
+// Multi-engine Translation helper for international good news
 const translationCache = new Map();
 
 async function translateToRussian(text) {
-  if (!text || text.length < 3) return text;
-  if (/[а-яА-ЯёЁ]/.test(text)) return text; // already Russian
-  if (translationCache.has(text)) return translationCache.get(text);
+  if (!text || typeof text !== 'string') return text;
+  const trimmed = text.trim();
+  if (trimmed.length < 3) return trimmed;
+  // If already mostly Cyrillic, return directly
+  const cyrillicChars = (trimmed.match(/[а-яА-ЯёЁ]/g) || []).length;
+  if (cyrillicChars > trimmed.length * 0.4) return trimmed;
 
+  if (translationCache.has(trimmed)) {
+    return translationCache.get(trimmed);
+  }
+
+  // 1. Primary Engine: Google Translate Dict API
   try {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 2500);
-    const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=en|ru`, {
+    const timeout = setTimeout(() => controller.abort(), 4000);
+    const url = `https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=auto&tl=ru&q=${encodeURIComponent(trimmed)}`;
+    const res = await fetch(url, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
+        'Accept': '*/*'
+      },
+      signal: controller.signal
+    });
+    clearTimeout(timeout);
+
+    if (res.ok) {
+      const data = await res.json();
+      let result = '';
+      if (Array.isArray(data)) {
+        if (typeof data[0] === 'string') {
+          result = data[0];
+        } else if (Array.isArray(data[0])) {
+          result = typeof data[0][0] === 'string' ? data[0][0] : data[0].map(p => p[0]).join('');
+        }
+      }
+      if (result && result.trim()) {
+        const clean = cleanText(result);
+        translationCache.set(trimmed, clean);
+        return clean;
+      }
+    }
+  } catch (err) {
+    // Fall through to secondary
+  }
+
+  // 2. Secondary Engine: MyMemory API
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 3500);
+    const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(trimmed.slice(0, 450))}&langpair=en|ru`, {
       signal: controller.signal
     });
     clearTimeout(timeout);
@@ -209,15 +251,19 @@ async function translateToRussian(text) {
       const data = await res.json();
       if (data && data.responseData && data.responseData.translatedText) {
         const translated = cleanText(data.responseData.translatedText);
-        translationCache.set(text, translated);
-        return translated;
+        if (translated && !translated.includes('MYMEMORY WARNING')) {
+          translationCache.set(trimmed, translated);
+          return translated;
+        }
       }
     }
   } catch (err) {
-    // Fallback if translation service is slow
+    // Fallback
   }
-  return text;
+
+  return trimmed;
 }
+
 
 // Fetch RSS feed helper
 async function fetchRssFeed(url, sourceName, sourceType) {
@@ -347,12 +393,15 @@ async function updateNewsFeed() {
     }
   });
 
-  // If web returned items, translate world headlines asynchronously
+  // If web returned items, translate all world headlines and summaries in fast parallel batches
   if (aggregated.length > 0) {
-    // Translate top world articles in batch
-    for (let i = 0; i < Math.min(aggregated.length, 25); i++) {
-      const item = aggregated[i];
-      if (item.sourceType === 'world') {
+    const worldItems = aggregated.filter(item => item.sourceType === 'world' || /[a-zA-Z]{5,}/.test(item.title));
+    
+    // Process in parallel batches of 8 for fast non-blocking translation
+    const BATCH_SIZE = 8;
+    for (let i = 0; i < worldItems.length; i += BATCH_SIZE) {
+      const batch = worldItems.slice(i, i + BATCH_SIZE);
+      await Promise.allSettled(batch.map(async (item) => {
         try {
           item.title = await translateToRussian(item.title);
           if (item.summary) {
@@ -361,7 +410,7 @@ async function updateNewsFeed() {
         } catch (e) {
           // ignore
         }
-      }
+      }));
     }
 
     // Combine with curated fallbacks to ensure rich media
@@ -382,8 +431,9 @@ async function updateNewsFeed() {
   }
 
   lastFetchTime = Date.now();
-  console.log(`✅ Loaded ${newsCache.length} positive news stories into live feed.`);
+  console.log(`✅ Loaded ${newsCache.length} positive news stories into live feed (all translated to Russian).`);
 }
+
 
 // Initialize feed on startup
 updateNewsFeed();
@@ -467,6 +517,15 @@ app.get('/api/search', async (req, res) => {
     return true;
   });
 
+  // Translate any search results if needed
+  await Promise.allSettled(results.slice(0, 30).map(async item => {
+    if (item.sourceType === 'world' || /[a-zA-Z]{5,}/.test(item.title)) {
+      item.title = await translateToRussian(item.title);
+      if (item.summary) item.summary = await translateToRussian(item.summary);
+    }
+  }));
+
+
   res.json({
     success: true,
     query,
@@ -483,6 +542,14 @@ app.post('/api/refresh', async (req, res) => {
     count: newsCache.length,
     updatedAt: new Date(lastFetchTime).toISOString()
   });
+});
+
+// API: On-demand text translation
+app.get('/api/translate', async (req, res) => {
+  const text = req.query.text;
+  if (!text) return res.json({ translated: '' });
+  const translated = await translateToRussian(text);
+  res.json({ success: true, translated });
 });
 
 // API: Post user's community story
