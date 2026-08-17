@@ -1,0 +1,23 @@
+[
+  {
+    "id": "community-1786976628209",
+    "title": "В нашем городе открыли бесплатную библиотеку добра",
+    "summary": "Каждый желающий может взять интересную книгу или оставить свою с теплым пожеланием.",
+    "author": "Анна",
+    "category": "culture",
+    "categoryName": "🎨 Культура и радость",
+    "source": "Читатель Анна",
+    "sourceType": "community",
+    "isCommunity": true,
+    "link": "#",
+    "image": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=800&auto=format&fit=crop&q=80",
+    "pubDate": "2026-08-17T14:23:48.209Z",
+    "readingTime": "1 мин",
+    "reactions": {
+      "heart": 1,
+      "sun": 1,
+      "clap": 1,
+      "star": 1
+    }
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "name": "good-news-feed",
+  "version": "1.0.0",
+  "description": "Приложение с живым поиском и лентой добрых новостей со всего мира",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "fast-xml-parser": "^4.5.3"
+  }
+}

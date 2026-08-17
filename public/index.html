@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="warm">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ДоброЛента — Только хорошие и добрые новости со всего мира</title>
+  <meta name="description" content="Лента светлых, добрых, вдохновляющих новостей в реальном времени. Поиск хороших событий, спасение животных, наука, добрые дела и звуки уюта.">
+  
+  <!-- Google Fonts: Outfit (modern geometric) & Plus Jakarta Sans & Merriweather -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  
+  <!-- App Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div id="app" class="app-wrapper">
+    
+    <!-- Top Navigation Header -->
+    <header class="site-header" id="mainHeader">
+      <div class="header-container">
+        
+        <!-- Brand Logo -->
+        <div class="brand-block">
+          <div class="brand-icon-wrapper" id="brandLogoIcon">
+            <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1 class="brand-title">Добро<span class="highlight">Лента</span></h1>
+            <span class="brand-badge live-pulse">
+              <span class="pulse-dot"></span>
+              Поиск по добрым источникам сети
+            </span>
+          </div>
+        </div>
+
+        <!-- Live Search Input Form -->
+        <div class="search-container">
+          <form id="searchForm" class="search-form" onsubmit="event.preventDefault();">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input 
+              type="text" 
+              id="searchInput" 
+              class="search-input" 
+              placeholder="Поиск добрых новостей (например: дельфины, посадка деревьев, прорыв)..." 
+              autocomplete="off"
+              aria-label="Поиск добрых новостей"
+            >
+            <button type="button" id="clearSearchBtn" class="clear-search-btn" title="Очистить поиск" style="display: none;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- Header Actions -->
+        <div class="header-actions">
+          
+          <!-- Refresh Feed Button -->
+          <button id="refreshFeedBtn" class="action-btn" title="Обновить новости из сети">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+            <span class="btn-label">Обновить</span>
+          </button>
+
+          <!-- Submit Story Button -->
+          <button id="openSubmitModalBtn" class="action-btn primary-btn" title="Поделиться своей доброй историей">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+            <span class="btn-label">Поделиться добром</span>
+          </button>
+
+          <!-- Theme Switcher -->
+          <div class="theme-menu-wrapper">
+            <button id="themeToggleBtn" class="icon-circle-btn" title="Сменить тему оформления" aria-label="Сменить тему">
+              <svg class="theme-icon sun-theme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+              </svg>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </header>
+
+    <!-- Warm Sunshine Hero Bar -->
+    <section class="sunshine-banner">
+      <div class="banner-container">
+        <div class="banner-quote-box">
+          <span class="banner-badge">✨ Мысль для души</span>
+          <p class="banner-quote" id="dailyAffirmationText">«Каждое маленькое доброе дело меняет чей-то целый мир к лучшему.»</p>
+        </div>
+        <div class="banner-stats">
+          <div class="stat-pill">
+            <span class="stat-icon">☀️</span>
+            <div class="stat-info">
+              <span class="stat-val" id="smilesCounter">12,480+</span>
+              <span class="stat-desc">улыбок подарено</span>
+            </div>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-icon">🕊️</span>
+            <div class="stat-info">
+              <span class="stat-val" id="storiesCount">50+</span>
+              <span class="stat-desc">живых историй</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content Area -->
+    <main class="main-content-layout">
+      
+      <!-- Left Column: The News Feed -->
+      <section class="feed-column">
+        
+        <!-- Category Filter Pills -->
+        <nav class="category-nav" aria-label="Категории добрых новостей">
+          <button class="cat-pill active" data-category="all">
+            <span class="cat-icon">🌟</span> Все подряд
+          </button>
+          <button class="cat-pill" data-category="animals">
+            <span class="cat-icon">🐾</span> Животные
+          </button>
+          <button class="cat-pill" data-category="people">
+            <span class="cat-icon">🤝</span> Герои и добро
+          </button>
+          <button class="cat-pill" data-category="nature">
+            <span class="cat-icon">🌿</span> Экология и планета
+          </button>
+          <button class="cat-pill" data-category="science">
+            <span class="cat-icon">🔬</span> Наука и будущее
+          </button>
+          <button class="cat-pill" data-category="culture">
+            <span class="cat-icon">🎨</span> Культура и радость
+          </button>
+          <button class="cat-pill" data-category="favorites" id="favoritesTabBtn">
+            <span class="cat-icon">💖</span> Избранное <span class="badge-count" id="favoritesBadge">0</span>
+          </button>
+          <button class="cat-pill" data-category="community">
+            <span class="cat-icon">💡</span> Истории читателей
+          </button>
+        </nav>
+
+        <!-- Feed Control Toolbar (Source filter, sort, and status) -->
+        <div class="feed-toolbar">
+          <div class="toolbar-left">
+            <span class="feed-status-info" id="feedStatusText">
+              Загружаем добрые вести со всего мира...
+            </span>
+          </div>
+
+          <div class="toolbar-right">
+            <!-- Source selection dropdown -->
+            <div class="custom-select-wrapper">
+              <select id="sourceSelect" class="source-select" aria-label="Фильтр по источнику">
+                <option value="all">🌍 Все источники</option>
+                <option value="ru">🇷🇺 Российские новости</option>
+                <option value="world">🌐 Мировые добрые вести</option>
+                <option value="community">💡 Истории сообщества</option>
+              </select>
+            </div>
+
+            <!-- Sort dropdown -->
+            <div class="custom-select-wrapper">
+              <select id="sortSelect" class="sort-select" aria-label="Сортировка ленты">
+                <option value="newest">⏱️ Самые свежие</option>
+                <option value="popular">🔥 Самые вдохновляющие</option>
+                <option value="short">⚡ Короткие истории</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- News Cards Container -->
+        <div class="feed-grid" id="newsFeedContainer">
+          <!-- Skeletons while loading -->
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+
+        <!-- Empty state placeholder -->
+        <div class="empty-state" id="emptyState" style="display: none;">
+          <div class="empty-icon">🌱</div>
+          <h3 class="empty-title">Ничего не найдено</h3>
+          <p class="empty-desc">Попробуйте изменить поисковый запрос или выбрать другую категорию добрых новостей.</p>
+          <button class="action-btn primary-btn" id="resetFiltersBtn">Показать все добрые новости</button>
+        </div>
+
+      </section>
+
+      <!-- Right Column: Sidebar Widgets -->
+      <aside class="sidebar-column">
+        
+        <!-- Kindness Quest Widget -->
+        <div class="widget-card kindness-quest-card">
+          <div class="widget-header">
+            <div class="widget-title-group">
+              <span class="widget-icon">☕</span>
+              <h3 class="widget-title">Генератор добрых дел</h3>
+            </div>
+            <span class="quest-level-badge" id="questKarmaLevel">Уровень 1 🌱</span>
+          </div>
+          
+          <div class="quest-body">
+            <p class="quest-prompt-label">Ваш мини-квест на сегодня:</p>
+            <div class="quest-task-box" id="questTaskText">
+              «Отправьте теплое сообщение человеку, с которым давно не общались, и пожелайте ему хорошего дня.»
+            </div>
+
+            <div class="quest-progress-bar-container">
+              <div class="quest-progress-label">
+                <span>Прогресс кармы</span>
+                <span id="questProgressText">0 / 5</span>
+              </div>
+              <div class="quest-progress-track">
+                <div class="quest-progress-fill" id="questProgressFill" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <div class="quest-actions">
+              <button class="quest-btn complete-btn" id="completeQuestBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Выполнено! (+10 к карме)
+              </button>
+              <button class="quest-btn-secondary" id="nextQuestBtn" title="Другое задание">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ambient Soundscapes Player -->
+        <div class="widget-card soundscape-card">
+          <div class="widget-header">
+            <div class="widget-title-group">
+              <span class="widget-icon">🎧</span>
+              <h3 class="widget-title">Звуки уюта</h3>
+            </div>
+            <button id="soundMasterToggle" class="sound-toggle-btn" title="Включить/Выключить звук">
+              <span class="sound-state-label" id="soundStateLabel">Выкл</span>
+            </button>
+          </div>
+
+          <div class="sound-options-grid">
+            <button class="sound-track-btn" data-sound="birds">
+              <span class="sound-track-icon">🐦</span>
+              <span class="sound-track-name">Пение птиц</span>
+            </button>
+            <button class="sound-track-btn" data-sound="rain">
+              <span class="sound-track-icon">🌧️</span>
+              <span class="sound-track-name">Теплый дождь</span>
+            </button>
+            <button class="sound-track-btn" data-sound="fire">
+              <span class="sound-track-icon">🔥</span>
+              <span class="sound-track-name">Камин</span>
+            </button>
+            <button class="sound-track-btn" data-sound="ocean">
+              <span class="sound-track-icon">🌊</span>
+              <span class="sound-track-name">Морской бриз</span>
+            </button>
+          </div>
+
+          <!-- Volume slider -->
+          <div class="sound-volume-slider-group">
+            <svg class="vol-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+            <input type="range" id="soundVolumeSlider" min="0" max="100" value="40" class="volume-range" aria-label="Громкость фоновых звуков">
+          </div>
+        </div>
+
+        <!-- Share & Community Card -->
+        <div class="widget-card community-box-card">
+          <div class="widget-title-group">
+            <span class="widget-icon">💛</span>
+            <h3 class="widget-title">Знаете добрую новость?</h3>
+          </div>
+          <p class="community-box-text">
+            Поделитесь согревающим событием или историей спасения из вашего города. Мы опубликуем её для всех читателей!
+          </p>
+          <button class="action-btn primary-btn full-width" id="sidebarSubmitBtn">
+            Рассказать свою историю
+          </button>
+        </div>
+
+      </aside>
+
+    </main>
+
+    <!-- Full Story Reader Modal -->
+    <div class="modal-overlay" id="storyModal" aria-hidden="true" style="display: none;">
+      <div class="modal-card story-modal-card">
+        <button class="modal-close-btn" id="closeStoryModalBtn" aria-label="Закрыть">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+
+        <div class="story-modal-content" id="storyModalBody">
+          <!-- Dynamic story details loaded via JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Submit Good Story Modal -->
+    <div class="modal-overlay" id="submitModal" aria-hidden="true" style="display: none;">
+      <div class="modal-card submit-modal-card">
+        <button class="modal-close-btn" id="closeSubmitModalBtn" aria-label="Закрыть">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+
+        <div class="modal-header-box">
+          <span class="modal-pill">✨ Ваша весть</span>
+          <h2 class="modal-title">Поделитесь доброй историей</h2>
+          <p class="modal-subtitle">Напишите о хорошем поступке, спасении или вдохновляющем событии.</p>
+        </div>
+
+        <form id="communityStoryForm" class="submit-story-form">
+          <div class="form-group">
+            <label for="storyTitleInput">Заголовок новости *</label>
+            <input type="text" id="storyTitleInput" class="form-input" placeholder="Например: В нашем дворе спасли маленького совенка" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="storyCategorySelect">Тематика</label>
+              <select id="storyCategorySelect" class="form-select">
+                <option value="animals">🐾 Животные и спасения</option>
+                <option value="people" selected>🤝 Человечность и герои</option>
+                <option value="nature">🌿 Природа и экология</option>
+                <option value="science">🔬 Наука и изобретения</option>
+                <option value="culture">🎨 Культура и радость</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="storyAuthorInput">Ваше имя / псевдоним</label>
+              <input type="text" id="storyAuthorInput" class="form-input" placeholder="Добрый Читатель">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="storySummaryInput">Текст доброй истории *</label>
+            <textarea id="storySummaryInput" class="form-textarea" rows="4" placeholder="Расскажите подробности: что произошло, кто помог и почему это греет душу..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="storyImageInput">Ссылка на фото (необязательно)</label>
+            <input type="url" id="storyImageInput" class="form-input" placeholder="https://example.com/photo.jpg">
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="action-btn secondary-btn" id="cancelSubmitBtn">Отмена</button>
+            <button type="submit" class="action-btn primary-btn">Опубликовать в ленту</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Floating Reaction Particle Layer -->
+    <div id="particleLayer" class="particle-layer"></div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-container">
+        <p class="footer-copy">☀️ <strong>ДоброЛента</strong> — позитивный взгляд на мир каждый день. Создано с теплом и заботой.</p>
+        <p class="footer-note">Автоматический сбор и поиск добрых новостей из открытых источников.</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

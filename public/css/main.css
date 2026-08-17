@@ -1,0 +1,184 @@
+/* ==========================================================================
+   ДоброЛента — Core CSS & Design Tokens
+   ========================================================================== */
+
+:root {
+  /* Warm Day Palette (Default) */
+  --bg-app: #FAF7F2;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #FFFFFF;
+  --bg-surface: #F3ECE2;
+  --bg-surface-subtle: #FAF2E8;
+  
+  --text-main: #1C1917;
+  --text-muted: #57534E;
+  --text-subtle: #78716C;
+  --text-inverse: #FFFFFF;
+
+  --color-primary: #E86A17;
+  --color-primary-hover: #D0590B;
+  --color-primary-light: #FFEDD5;
+  
+  --color-accent-gold: #F59E0B;
+  --color-accent-green: #10B981;
+  --color-accent-green-bg: #ECFDF5;
+  --color-accent-blue: #0284C7;
+  --color-accent-blue-bg: #E0F2FE;
+  --color-accent-rose: #E11D48;
+  --color-accent-rose-bg: #FFE4E6;
+  --color-accent-purple: #8B5CF6;
+  --color-accent-purple-bg: #EDE9FE;
+
+  --border-color: #E7DFD5;
+  --border-color-subtle: #EFE7DE;
+  --border-focus: #E86A17;
+
+  --shadow-sm: 0 1px 3px rgba(45, 25, 10, 0.05);
+  --shadow-md: 0 4px 14px rgba(45, 25, 10, 0.06), 0 1px 3px rgba(45, 25, 10, 0.03);
+  --shadow-lg: 0 10px 25px -3px rgba(45, 25, 10, 0.08), 0 4px 6px -2px rgba(45, 25, 10, 0.04);
+  --shadow-hover: 0 16px 32px -4px rgba(45, 25, 10, 0.12), 0 4px 8px -2px rgba(45, 25, 10, 0.06);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+
+  --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Lora', Georgia, serif;
+
+  --header-height: 72px;
+  --max-width: 1240px;
+  --transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Sunset Theme */
+[data-theme="sunset"] {
+  --bg-app: #FDF2E9;
+  --bg-card: #FFFFFF;
+  --bg-surface: #FCE7D6;
+  --bg-surface-subtle: #FFF4EC;
+  --text-main: #2A1810;
+  --text-muted: #6B4938;
+  --text-subtle: #8C6450;
+  --color-primary: #EA580C;
+  --color-primary-hover: #C2410C;
+  --color-primary-light: #FFEDD5;
+  --border-color: #EBD4C3;
+  --border-color-subtle: #F5E2D3;
+}
+
+/* Night Sky Theme */
+[data-theme="night"] {
+  --bg-app: #0B0F19;
+  --bg-card: #151D2E;
+  --bg-card-hover: #1A2438;
+  --bg-surface: #1E293B;
+  --bg-surface-subtle: #182235;
+  --text-main: #F8FAFC;
+  --text-muted: #CBD5E1;
+  --text-subtle: #94A3B8;
+  --color-primary: #F59E0B;
+  --color-primary-hover: #D97706;
+  --color-primary-light: #312E81;
+  --border-color: #243046;
+  --border-color-subtle: #1C2638;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.5);
+  --shadow-hover: 0 16px 32px rgba(0, 0, 0, 0.6);
+}
+
+/* CSS Reset & Base Styles */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.app-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--text-main);
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+  background: none;
+  transition: var(--transition);
+}
+
+input, textarea, select {
+  font-family: var(--font-body);
+  color: var(--text-main);
+  font-size: 0.95rem;
+}
+
+/* Layout Containers */
+.header-container,
+.banner-container,
+.main-content-layout,
+.footer-container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+  width: 100%;
+}
+
+.main-content-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 32px;
+  margin-top: 28px;
+  margin-bottom: 60px;
+  flex: 1;
+}
+
+.feed-column {
+  min-width: 0;
+}
+
+.sidebar-column {
+  position: sticky;
+  top: calc(var(--header-height) + 20px);
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}

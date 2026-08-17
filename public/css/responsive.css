@@ -1,0 +1,159 @@
+/* ==========================================================================
+   ДоброЛента — Responsive Layout & Mobile Breakpoints
+   ========================================================================== */
+
+/* Medium Devices (Tablets & Small Laptops <= 1024px) */
+@media (max-width: 1024px) {
+  .main-content-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .sidebar-column {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .feed-grid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+
+  .banner-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .banner-stats {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+/* Mobile Devices (<= 768px) */
+@media (max-width: 768px) {
+  :root {
+    --header-height: auto;
+  }
+
+  .site-header {
+    padding: 10px 0;
+  }
+
+  .header-container {
+    flex-direction: column;
+    height: auto;
+    gap: 12px;
+  }
+
+  .brand-block {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .search-container {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: space-between;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .action-btn .btn-label {
+    font-size: 0.82rem;
+  }
+
+  .action-btn {
+    height: 38px;
+    padding: 0 12px;
+  }
+
+  .feed-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .toolbar-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .custom-select-wrapper {
+    flex: 1;
+  }
+
+  .custom-select-wrapper select {
+    width: 100%;
+  }
+
+  .feed-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card-image-wrapper {
+    height: 180px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .submit-modal-card {
+    padding: 20px;
+  }
+
+  .story-modal-content-inner {
+    padding: 18px;
+  }
+
+  .story-modal-title {
+    font-size: 1.25rem;
+  }
+
+  .story-modal-img {
+    height: 190px;
+  }
+
+  .reactions-bar {
+    gap: 4px;
+  }
+
+  .reaction-btn {
+    padding: 4px 8px;
+    font-size: 0.78rem;
+  }
+
+  .toast {
+    max-width: calc(100vw - 32px);
+    bottom: 16px;
+    right: 16px;
+  }
+}
+
+/* Small phones (<= 400px) */
+@media (max-width: 400px) {
+  .brand-title {
+    font-size: 1.25rem;
+  }
+
+  .brand-icon-wrapper {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand-badge {
+    display: none;
+  }
+
+  .cat-pill {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+  }
+}
